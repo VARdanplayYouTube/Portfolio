@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VARdanplay - Мои ресурсы</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Exo+2:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0c0c14 0%, #0a0a1a 30%, #12082c 70%, #0d0b2e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #e6e6ff;
+            padding: 20px;
+            font-family: 'Exo 2', sans-serif;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 550px;
+            text-align: center;
+            padding: 40px 30px;
+            background: rgba(10, 8, 26, 0.7);
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(120, 80, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(100, 70, 255, 0.05) 0%, transparent 70%);
+            z-index: -1;
+        }
+        
+        .header {
+            margin-bottom: 50px;
+            padding-bottom: 25px;
+            position: relative;
+        }
+        
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 20%;
+            width: 60%;
+            height: 3px;
+            background: linear-gradient(to right, transparent, #6a3de8, #3d7bff, #6a3de8, transparent);
+            border-radius: 3px;
+        }
+        
+        .title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, #9d50ff, #6a3de8, #3d7bff, #2a5bd7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 5px 15px rgba(106, 61, 232, 0.3);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 15%;
+            width: 70%;
+            height: 3px;
+            background: linear-gradient(to right, transparent, #6a3de8, #3d7bff, transparent);
+            border-radius: 3px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #b8b8ff;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-top: 20px;
+        }
+        
+        .buttons-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 22px 30px;
+            border-radius: 15px;
+            text-decoration: none;
+            font-size: 1.4rem;
+            font-weight: 700;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.6s;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn i {
+            margin-right: 15px;
+            font-size: 1.8rem;
+        }
+        
+        .btn-youtube {
+            background: linear-gradient(to right, #ff002b, #cc0022, #99001a);
+            color: #fff;
+            border: 2px solid rgba(255, 0, 43, 0.4);
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn-youtube:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(255, 0, 43, 0.4);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-telegram {
+            background: linear-gradient(to right, #2a9fd6, #2187c9, #1a6ca0);
+            color: #fff;
+            border: 2px solid rgba(42, 159, 214, 0.4);
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn-telegram:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(42, 159, 214, 0.4);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-discord {
+            background: linear-gradient(to right, #7289da, #5a6fc1, #4857a0);
+            color: #fff;
+            border: 2px solid rgba(114, 137, 218, 0.4);
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn-discord:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(114, 137, 218, 0.4);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn:active {
+            transform: translateY(-4px);
+        }
+        
+        .platform-name {
+            font-size: 0.9rem;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        
+        .footer {
+            margin-top: 50px;
+            font-size: 0.9rem;
+            color: #7a7ac7;
+            padding-top: 20px;
+            border-top: 1px solid rgba(106, 61, 232, 0.2);
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .social-icon {
+            color: #9d8aff;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            color: #6a3de8;
+            transform: translateY(-3px);
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+                max-width: 95%;
+            }
+            
+            .title {
+                font-size: 2.8rem;
+            }
+            
+            .btn {
+                padding: 20px 25px;
+                font-size: 1.3rem;
+            }
+            
+            .btn i {
+                font-size: 1.6rem;
+            }
+        }
+        
+        .glow {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(106, 61, 232, 0.2) 0%, transparent 70%);
+            filter: blur(40px);
+            z-index: -2;
+        }
+        
+        .glow-1 {
+            top: -100px;
+            right: -100px;
+        }
+        
+        .glow-2 {
+            bottom: -100px;
+            left: -100px;
+            background: radial-gradient(circle, rgba(61, 123, 255, 0.15) 0%, transparent 70%);
+        }
+        
+        /* Анимация пульсации для заголовка */
+        @keyframes pulse {
+            0% { text-shadow: 0 5px 15px rgba(106, 61, 232, 0.3); }
+            50% { text-shadow: 0 5px 25px rgba(106, 61, 232, 0.5), 0 0 30px rgba(157, 80, 255, 0.3); }
+            100% { text-shadow: 0 5px 15px rgba(106, 61, 232, 0.3); }
+        }
+        
+        .title {
+            animation: pulse 4s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Элементы свечения для фона -->
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1 class="title">VARdanplay</h1>
+            <p class="subtitle">Мои социальные сети</p>
+        </div>
+        
+        <div class="buttons-container">
+            <a href="https://www.youtube.com/@vardanplay" target="_blank" class="btn btn-youtube">
+                <i class="fab fa-youtube"></i> мой YouTube
+                <div class="platform-name"></div>
+            </a>
+            
+            <a href="https://t.me/VARdanplayYT" target="_blank" class="btn btn-telegram">
+                <i class="fab fa-telegram"></i> мой Telegram
+                <div class="platform-name"></div>
+            </a>
+            
+            <a href="https://discord.gg/kcwreUgXa6" target="_blank" class="btn btn-discord">
+                <i class="fab fa-discord"></i> мой Discord сервер
+                <div class="platform-name"></div>
+            </a>
+        </div>
+        
+        <div class="footer">
+            <p>Все ссылки ведут на мои социальные сети</p>
+            <div class="social-links">
+                <span class="social-icon"><i class="fas fa-gamepad"></i></span>
+                <span class="social-icon"><i class="fas fa-video"></i></span>
+                <span class="social-icon"><i class="fas fa-image"></i></span>
+                <span class="social-icon"><i class="fas fa-stream"></i></span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Анимация кнопок при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach((btn, index) => {
+                btn.style.opacity = '0';
+                btn.style.transform = 'translateY(30px) scale(0.9)';
+                
+                setTimeout(() => {
+                    btn.style.transition = 'opacity 0.6s ease, transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+                    btn.style.opacity = '1';
+                    btn.style.transform = 'translateY(0) scale(1)';
+                }, 300 + (index * 250));
+            });
+            
+            // Добавляем эффект параллакса для свечений при движении мыши
+            document.addEventListener('mousemove', (e) => {
+                const glow1 = document.querySelector('.glow-1');
+                const glow2 = document.querySelector('.glow-2');
+                
+                const x = e.clientX / window.innerWidth;
+                const y = e.clientY / window.innerHeight;
+                
+                glow1.style.transform = `translate(${x * 30}px, ${y * 30}px)`;
+                glow2.style.transform = `translate(${-x * 30}px, ${-y * 30}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
